@@ -4,7 +4,7 @@ This experimental extension is separate from the archived FFM-2007 code. It is a
 
 ## Recovered candidate seed: Schubert
 
-The author recovered `Shubert.mid` in December 2026, recalling Schubert as a possible source. The original source includes a commented `ShubertTest.mid` path. The recovered MIDI embeds GNU LilyPond 2.8.1 and Mon May 8 19:17:54 2006. The likely source is Franz Schubert's *Ungarische Melodie* (Hungarian Melody), D.817, B minor, composed 1824: [Mutopia edition 758](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=758), maintainer Felix Braun, public domain, last updated May 8, 2006, LilyPond 2.8.1. The specific binary has not been verified against the Mutopia download. Supply the recovered MIDI locally as historical/Shubert.mid, or obtain a verified edition. The date is embedded metadata, not authenticated provenance.
+The author recovered `Shubert.mid` in December 2026, recalling Schubert as a possible source. The original source includes a commented `ShubertTest.mid` path. The recovered MIDI embeds GNU LilyPond 2.8.1 and Mon May 8 19:17:54 2006. The likely source is Franz Schubert's *Ungarische Melodie* (Hungarian Melody), D.817, B minor, composed 1824: [Mutopia edition 758](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=758), maintainer Felix Braun, public domain, last updated May 8, 2006, LilyPond 2.8.1. The specific binary has not been verified against the Mutopia download. The recovered file is archived unchanged at [historical/Shubert.mid](historical/Shubert.mid). Its identity as the original 2007 seed is not established. The date is embedded metadata, not authenticated provenance.
 
 | Property | Recovered Schubert | Rawi Best Composed |
 |---|---:|---:|
@@ -52,7 +52,7 @@ The best overall map is a reflection in the selected register (inversion); the s
 python -m pip install -r requirements.txt
 python -m unittest -v
 python gffm.py
-# Place the recovered Shubert.mid in historical/ or use a verified local copy.
+# The recovered candidate MIDI is included in historical/.
 python seed_investigation.py > seed_investigation.json
 python run_experiments.py historical/Shubert.mid examples/schubert
 ```
@@ -68,4 +68,4 @@ The experiment generates affine_11_0.mid, power_7.mid, ranked_global.mid, ranked
 5. Multi-seed corpus with documented licenses, listening tests and reproducible statistical analysis.
 6. Optional artistic workflow: render the selected symbolic composition to audio for further arrangement/production, including generative music tools. Separate artistic experiments from scientific claims.
 
-No new license is assigned to the author's software or musical work. The Mutopia candidate edition is separately listed as public domain; confirm binary provenance before public redistribution.
+No new license is assigned to the author's software or musical work. The likely Mutopia edition is separately listed as public domain. The recovered file is included as a historical candidate; exact binary correspondence with that edition remains unverified.
