@@ -1,5 +1,7 @@
 # Finite-Field Music (FFM)
 
+**Two research tracks:** FFM-2007 (historical archive) and GFFM (2026 experimental extensions). See [GFFM: generalized framework, recovered Schubert candidate and preliminary results](GFFM.md).
+
 **Mohammed Al-Rawi | Original research: May 2007 | Reconstruction and extensions: December 2026**
 
 ## From electronic dust to new music
@@ -82,11 +84,13 @@ The illustrative seed is newly created (seven notes, 100 BPM), not the lost orig
 
 ## New directions (2026, not part of FFM-2007)
 
+The initial implementations and comparative diagnostic are now documented in [GFFM.md](GFFM.md). `gffm.py`, `seed_investigation.py`, `run_experiments.py` and `test_gffm.py` provide the experimental modules. The original archive is unchanged.
+
 1. Nonlinear power permutations `f(u)=(k*u^r+a) mod p`, with r>=1 and gcd(r,p-1)=1. For p=31, valid exponents in 1..30 are 1,7,11,13,17,19,23,29. For r=7, the same input interval can yield different modular output intervals depending on starting pitch. This family is implemented in Python.
 2. Phrase-wise selection of (p,k,a,r), with a cost combining undesirable leaps, harmonic clashes, tonal fit and continuity across phrase boundaries. Optimize candidate sequences with dynamic programming or evolutionary search.
 3. Register-aware realization and voice-leading optimization; distinguish octave displacement from preserving residues modulo p.
 4. Joint pitch, rhythm and articulation encodings over vector spaces or extension fields F_(p^m); integer arithmetic modulo p^m is not generally equivalent to a field.
-5. Evaluate against ordinary transposition/inversion, composite-modulus affine maps, random permutations and the historical sweep, controlling pitch span, duration and instrumentation. Use symbolic metrics and blinded listening. No such comparative musical study is yet reported.
+5. Evaluate against ordinary transposition/inversion, composite-modulus affine maps, random permutations and the historical sweep, controlling pitch span, duration and instrumentation. Use symbolic metrics and blinded listening. A preliminary descriptive comparison on one recovered candidate seed is reported in GFFM.md; controlled listening studies remain future work.
 
 ## Historical and scholarly context
 
