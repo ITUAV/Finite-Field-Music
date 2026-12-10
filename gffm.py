@@ -1,11 +1,11 @@
-"""GFFM: generalized finite-field music, 2026 experimental extensions.
+"""GFFM: generalized modular music (legacy module name), 2026 experimental extensions.
 Phrase optimization is a monophonic symbolic model, not a learned musical judge.
 """
 from dataclasses import dataclass
 from math import gcd, log2
 from collections import Counter
 from random import Random
-from finite_field_music import prime, mapping
+from finite_field_music import prime, mapping, units, power_is_permutation
 
 
 @dataclass(frozen=True)
@@ -39,13 +39,13 @@ def cost(seed, notes, scale, w):
             +w.repeat*sum(a==b for a,b in zip(notes,notes[1:])))
 
 
-def candidates(seed, p, powers=(1,7), multipliers=None, offsets=None, legacy=True):
+def candidates(seed, p, powers=(1,), multipliers=None, offsets=None, legacy=True):
     """All specified bijections; global base is min(seed)."""
-    multipliers = tuple(range(1,p) if multipliers is None else multipliers)
+    multipliers = tuple(units(p) if multipliers is None else multipliers)
     offsets = tuple(range(p) if offsets is None else offsets)
     for r in powers:
-        if r<1 or gcd(r,p-1)!=1:
-            raise ValueError('Power is not a permutation for this prime')
+        if not power_is_permutation(p,r):
+            raise ValueError('Power is not a permutation of this residue ring')
         for k in multipliers:
             for a in offsets:
                 mp = mapping(seed,p,k,a,r,legacy)
@@ -62,9 +62,9 @@ def rank_global(voices, p, scale, powers=(1,), multipliers=None, offsets=None, w
     return sorted(ranked)[:limit]
 
 
-def optimize_phrases(phrases,p,scale,powers=(1,7),multipliers=None,offsets=None,w=Weights(),limit=32):
+def optimize_phrases(phrases,p,scale,powers=(1,),multipliers=None,offsets=None,w=Weights(),limit=32):
     """Viterbi-style DP; exact over retained candidates, not over pruned maps.
-    Uses one global field embedding and penalizes excess leaps across boundaries.
+    Uses one global modular embedding and penalizes excess leaps across boundaries.
     """
     if not phrases or any(not v for v in phrases) or limit<1:
         raise ValueError('Nonempty phrases and positive limit required')
@@ -91,8 +91,8 @@ def optimize_phrases(phrases,p,scale,powers=(1,7),multipliers=None,offsets=None,
 def random_mapping(seed,p,rng_seed=42):
     """Seeded random bijection on the same contiguous register."""
     b=min(seed)
-    if not prime(p) or max(seed)-b>=p or b+p-1>127:
-        raise ValueError('Invalid field embedding')
+    if not isinstance(p,int) or p<2 or max(seed)-b>=p or b+p-1>127:
+        raise ValueError('Invalid modular embedding')
     values=list(range(b,b+p)); Random(rng_seed).shuffle(values)
     return {n:values[n-b] for n in set(seed)}
 

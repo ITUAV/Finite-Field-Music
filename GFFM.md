@@ -1,4 +1,6 @@
-# Generalized Finite-Field Music (GFFM), December 2026
+# Generalized modular arithmetic music (GFFM compatibility module), December 2026
+
+The overarching framework is now [Modular Arithmetic Music (MAM)](MAM.md). Composite moduli are supported in the Python implementation; the earlier Schubert experiment below remains a prime-field experiment.
 
 This experimental extension is separate from the archived FFM-2007 code. It is an algebraic symbolic composition toolkit, not a trained music model. Its purpose is controllable mathematical generation, not a claim of superior musical quality.
 
@@ -20,11 +22,11 @@ The author recovered `Shubert.mid` in December 2026, recalling Schubert as a pos
 
 SHA-256 of recovered Shubert.mid: 41f967af6fa4bf21792e9633114d27dbe8c4a605d805ceef1e07fd4fbe0d5e89.
 
-A complete p=31 sweep of this full seed would contain 44981 rows, not 487. Its span is 53 semitones, requiring at least p=59 for a collision-free contiguous prime embedding. A diagnostic compares adjacent pitch intervals modulo p in the merged note-on stream and each individual source track, allowing all forward alignments and all nonzero multipliers. Tested primes: 31, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127. Longest exact match: six notes (p=73 and 89), five for p=31 and 59. This is not a statistical significance test; p=31 is residue-only because the target exceeds the field width. It neither confirms attribution nor rules out edits, different excerpts, voice ordering, nonlinear transformations, or unknown converters.
+A complete p=31 sweep of this full seed would contain 44981 rows, not 487. Its span is 53 semitones, requiring at least p=54 for a collision-free contiguous modular embedding (p=59 for a prime embedding). A diagnostic compares adjacent pitch intervals modulo p in the merged note-on stream and each individual source track, allowing all forward alignments and all nonzero multipliers. Tested primes: 31, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127. Longest exact match: six notes (p=73 and 89), five for p=31 and 59. This is not a statistical significance test; p=31 is residue-only because the target exceeds the field width. It neither confirms attribution nor rules out edits, different excerpts, voice ordering, nonlinear transformations, or unknown converters.
 
 ## Implemented extensions
 
-- Affine and nonlinear power permutations: choose p,k,a,r with gcd(r,p−1)=1 for power permutations. Preserve the seed's global register embedding. Full MIDI mode preserves note event timing and velocities but removes stale key signatures.
+- Affine and nonlinear power permutations: choose p,k,a,r with a unit multiplier and a power that permutes all residues (gcd(r,p−1)=1 for prime p). Preserve the seed's global register embedding. Full MIDI mode preserves note event timing and velocities but removes stale key signatures.
 - Adaptive phrase selection: one global embedding, different maps per symbolic pitch phrase. Dynamic programming minimizes excess leaps, out-of-scale notes, movement from seed, repeats and boundary leaps over retained candidates. Local pruning can discard a globally optimal map. This is not a polyphonic phrase MIDI generator.
 - Global ranking: apply a common map across tracks, sum costs across track note sequences (track order is a proxy for voice order, not voice separation). Separate affine and nonlinear rankings avoid an inversion-only result. A seeded random bijection supplies a baseline.
 - GF(p²): for odd prime p, pairs (x,t) multiply as (xy+dts,xs+ty) modulo p, with d a quadratic nonresidue. Nonzero affine multipliers permute p² pairs, allowing future pitch and quantized rhythm encoding. No direct duration encoding or joint MIDI realization yet.
@@ -62,7 +64,7 @@ The experiment generates affine_11_0.mid, power_7.mid, ranked_global.mid, ranked
 ## Research roadmap
 
 1. Recover historical readmidi and ConvertBeatAndPitchToMiDi functions, alternative seeds and archived timestamp evidence; deepen prior-art review.
-2. Adaptive prime choices across phrases, explicit register anchors, polyphonic voice separation, counterpoint, octave realization and boundary-aware MIDI export.
+2. Adaptive modulus choices across phrases, explicit register anchors, polyphonic voice separation, counterpoint, octave realization and boundary-aware MIDI export.
 3. General permutation polynomials, Möbius maps on the projective line (with explicit infinity encoding), cycle/orbit analysis, affine vector spaces, joint pitch–rhythm–velocity encodings and GF(p^m).
 4. Multiobjective novelty/coherence optimization (Pareto selection, genetic algorithms, simulated annealing or learned ranking); prevent collapse to identity/inversion and evaluate against conventional transposition, composite-modulus maps, random permutations and fixed FFM under matched constraints.
 5. Multi-seed corpus with documented licenses, listening tests and reproducible statistical analysis.
