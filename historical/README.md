@@ -7,3 +7,5 @@
 SHA-256 of archived Shubert.mid: `41f967af6fa4bf21792e9633114d27dbe8c4a605d805ceef1e07fd4fbe0d5e89`.
 
 This is a candidate seed, not a confirmed source of Rawi Best Composed. See [GFFM.md](../GFFM.md) for the diagnostic and reproducible experiments. The historical dates recorded in these files are not independently authenticated timestamps.
+
+The author relocated to Portugal in 2008 and subsequently pursued other research directions. The recalled p=15,k=1 experiment and its possible pitch-recurrence motivation are tentative; the archived code itself specifies p=31,k=11. See the [recurrence analysis](../analysis/README.md) for a modern mathematical explanation and symbolic experiment.

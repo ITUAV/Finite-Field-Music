@@ -61,6 +61,10 @@ python run_experiments.py historical/Shubert.mid examples/schubert
 
 The experiment generates affine_11_0.mid, power_7.mid, ranked_global.mid, ranked_nonlinear.mid, ranked_nonisometric_affine.mid, phrase_sketch.mid and comparison.json. The phrase sketch uses first-track event-ordered pitches with newly assigned equal durations, not verified monophonic voice separation or original accompaniment.
 
+## Composite moduli and controlled recurrence
+
+A separate [recurrence experiment](analysis/README.md) compares nearby prime and composite widths, unit/nonunit multipliers, pitch entropy and repeat probabilities. Unlike the preceding prime-field ranking experiment, it explicitly allows symbolic folding, and does not claim successful polyphonic MIDI export for folded cases.
+
 ## Research roadmap
 
 1. Recover historical readmidi and ConvertBeatAndPitchToMiDi functions, alternative seeds and archived timestamp evidence; deepen prior-art review.

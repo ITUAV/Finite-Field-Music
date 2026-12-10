@@ -8,14 +8,16 @@
 
 While working as an assistant professor in the Department of Computer Science at the University of Jordan, I explored algorithmic music composition using genetic algorithms, neural networks and other optimization techniques. In 2007, I co-supervised Yasmin Quftan al-Majali's M.Sc. thesis, *A Genetic Algorithm Based Music Composition*, with Abdel Latif Abu Dalhoum as main supervisor [1]. Alongside that research, I experimented with number-theoretic transformations of musical notes. In my recollection, the modular arithmetic method produced more musically satisfying results than the genetic-algorithm and neural-network approaches I had tried. This was an informal, subjective observation; no surviving controlled comparison supports a general superiority claim.
 
-The MATLAB implementation remained unpublished, buried under the electronic dust of my digital archives (Google Drive) for nearly two decades. The recent emergence of generative AI music, which I use in my artistic work as **Wazzan Rey**, prompted me to revisit this material. I share it now for its historical and theoretical interest and as a starting point for further research in algebraic symbolic music generation. The original method is deterministic, not a trained AI model.
+After relocating to Portugal in 2008, I pursued new research directions, leaving much of my earlier research in Jordan behind. My recollection of using smaller and composite moduli (including p=15,k=1), perhaps to increase pitch recurrence, is tentative. The surviving code uses p=31,k=11. The MATLAB implementation remained unpublished, buried under the electronic dust of my digital archives (Google Drive) for nearly two decades. The recent emergence of generative AI music, which I use in my artistic work as **Wazzan Rey**, prompted me to revisit this material. I share it now for its historical and theoretical interest and as a starting point for further research in algebraic symbolic music generation. The original method is deterministic, not a trained AI model.
 
 ## Repository contents
 
 - `historical/FiniteFieldMusic.m`: original MATLAB source, header dated May 26, 2007; preserved byte-for-byte, including CRLF line endings and obsolete local paths. The date is self-reported in the header, not independently authenticated.
 - `historical/Rawi Best Composed.mid`: surviving musical example recalled by the author as generated during the earlier experiments; original seed and exact parameters are unknown.
 - `finite_field_music.py`: modern Python reconstruction of the pitch/beat calculation, with an independent MIDI event realization, optional power permutations, demonstration and MIDI analysis.
-- `test_finite_field_music.py`: reproducibility checks.
+- `modular_music.py`, `gffm.py`: preferred CLI and generalized modular framework.
+- `test_finite_field_music.py`, `test_gffm.py`, `test_modular_music.py`, `test_recurrence.py`: reproducibility checks.
+- [Pitch recurrence analysis](analysis/README.md), `run_recurrence.py` and [CSV results](analysis/pitch_recurrence.csv): fixed-offset experiments with prime and composite moduli.
 - `requirements.txt`: MIDI dependency.
 
 ## The historical algorithm (FFM-2007)
@@ -27,6 +29,10 @@ $$y_i(a,k)=b+[k(s_i-b+1)+a]_p.$$
 Here brackets denote the least nonnegative residue modulo p. Each block copies the seed's second MIDI matrix column (called beat in the source). The `+1` is historical; a zero-based variant replaces it by 0, equivalent to shifting the affine offset by k for the affine case. The optional `ReverseAll` reverses only the concatenated pitches, not the beat column. `readmidi` and `ConvertBeatAndPitchToMiDi` were not recovered; the original MATLAB script is an archive rather than a standalone application.
 
 The modular space describes a bounded interval of consecutive conventional MIDI pitches, not 31 equal divisions of an octave. Unlike Z/12Z (a ring), F_31 is a field. Invertible multipliers modulo 12 are 1, 5, 7 and 11 (inversion is k=11, not the additive offset a). Every nonzero multiplier modulo 31 is invertible. This yields 930 affine maps versus 48 invertible affine maps modulo 12. The surviving source configuration uses k=11, so it actually enumerates 31 maps, not all 930.
+
+### Controlled pitch recurrence
+
+The new [pitch recurrence analysis](analysis/README.md) distinguishes register folding from nonunit compression. Composite moduli admit nonzero nonunit multipliers, but primality alone does not determine recurrence. In the recovered Schubert seed, p=15,k=1 reduces 47 distinct pitches to 15; k=3 and k=5 reduce them to five and three. These are symbolic calculations, not a listening study. The full additive sweep remains globally uniform.
 
 ### Mathematical properties
 
@@ -75,6 +81,7 @@ Python 3.9+ with mido. Use your own or appropriately licensed seed melodies.
 ```sh
 python -m pip install -r requirements.txt
 python -m unittest -v
+python run_recurrence.py
 python finite_field_music.py demo seed.mid
 python finite_field_music.py transform seed.mid affine_sweep.mid
 python finite_field_music.py transform seed.mid affine_one.mid --offset 0
@@ -105,6 +112,6 @@ Affine musical transformations predate this work [2–4], including register-awa
 5. H. M. de Oliveira and R. C. de Oliveira, *Linear Computer-Music through Sequences over Galois Fields*, 2017. https://arxiv.org/abs/1709.06663
 6. D. Spector, *Musical Scales and Multiplicative Groups*, Bridges, 2018. https://archive.bridgesmathart.org/2018/bridges2018-387.pdf
 
-**Citation:** Mohammed Al-Rawi, *Modular Arithmetic Music: Register-Aware Algebraic Transformations for Algorithmic Composition*, historical source (2007), reconstructed research repository (2026), https://github.com/ITUAV/Finite-Field-Music. Manuscript in preparation; no DOI or peer-review status claimed.
+**Citation:** Mohammed Al-Rawi, *Modular Arithmetic Music: Register-Aware Algebraic Transformations for Algorithmic Composition*, historical source (2007), reconstructed research repository (2026), https://github.com/ITUAV/modular-arithmetic-music. Manuscript in preparation; no DOI or peer-review status claimed.
 
 No new license is assigned by this reconstruction; code, musical material and publication rights remain subject to the author's choice and any underlying seed rights.
