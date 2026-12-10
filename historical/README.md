@@ -9,3 +9,18 @@ SHA-256 of archived Shubert.mid: `41f967af6fa4bf21792e9633114d27dbe8c4a605d805ce
 This is a candidate seed, not a confirmed source of Rawi Best Composed. See [GFFM.md](../GFFM.md) for the diagnostic and reproducible experiments. The historical dates recorded in these files are not independently authenticated timestamps.
 
 The author relocated to Portugal in 2008 and subsequently pursued other research directions. The recalled p=15,k=1 experiment and its possible pitch-recurrence motivation are tentative; the archived code itself specifies p=31,k=11. See the [recurrence analysis](../analysis/README.md) for a modern mathematical explanation and symbolic experiment.
+
+## Recovered active default input (December 10, 2026)
+
+[ship wreck.mid](ship%20wreck.mid) is preserved byte-for-byte from the author's recovered archive. It is the active default input in the 2007 MATLAB source; the Schubert path is commented out. SHA-256: `a9b47fb3854fc8454a989ff77b847585d40de87892d2c3967c2102a6cb951a67`. Composer and MIDI edition provenance are unverified; no license or composer attribution is asserted. The author's recollection of Bach is tentative.
+
+The extended diagnostic searches moduli 12–127, including composites, and all nonzero multipliers. With p=29, k=4, b=55 and a=14, it reproduces the first 25 source notes at target note 297 (one-based), including all absolute pitches and tick durations. None of 100 block-shuffled target controls reached this match length across the full search. The nine-note Schubert match at p=12 was reached or exceeded by 51 of 100 controls at that modulus. This supports a possible source relationship for ship wreck.mid, not definitive attribution or reconstruction of the entire piece. Schubert remains the evaluation seed in the other experiments.
+
+From the repository root, reproduce with:
+
+```bash
+python -m pip install -r requirements.txt
+python seed_diagnostic_extended.py --directory historical > analysis/seed_diagnostic_extended.json
+```
+
+See the [extended diagnostic](../seed_diagnostic_extended.py) and [full JSON results](../analysis/seed_diagnostic_extended.json). JSON indices are zero-based. The earlier diagnostic remains available for historical continuity.
