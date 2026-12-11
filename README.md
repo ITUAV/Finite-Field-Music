@@ -20,6 +20,10 @@ After relocating to Portugal in 2008, I pursued new research directions, leaving
 - [Pitch recurrence analysis](analysis/README.md), `run_recurrence.py` and [CSV results](analysis/pitch_recurrence.csv): fixed-offset experiments with prime and composite moduli.
 - `requirements.txt`: MIDI dependency.
 
+## Cakewalk project recovery (December 11, 2026)
+
+The recovered [original WRK project](historical/Rawi%20Best%20Composed.wrk) contains 31 segments across two tracks. The [clip-level analysis](analysis/WRK.md) independently reconstructs all 487 note records and identifies 355 melodic notes in 19 segments consistent with a common p=29,k=4 affine map of ship wreck.mid (354 with exact relative timing). Eight further melodic clips and four accompaniment clips remain unmatched under the tested direct model. See [script](wrk_analysis.py) and [results](analysis/wrk_analysis.json).
+
 ## The historical algorithm (FFM-2007)
 
 Let `s_i` be a MIDI pitch, `b = min(s)`, `p = 31`, and `k = 11`. The source generates p blocks by sweeping `a = 0,...,p-1`:

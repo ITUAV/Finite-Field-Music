@@ -24,3 +24,7 @@ python seed_diagnostic_extended.py --directory historical > analysis/seed_diagno
 ```
 
 See the [extended diagnostic](../seed_diagnostic_extended.py) and [full JSON results](../analysis/seed_diagnostic_extended.json). JSON indices are zero-based. The earlier diagnostic remains available for historical continuity.
+
+## Recovered Cakewalk project (December 11, 2026)
+
+[Rawi Best Composed.wrk](Rawi%20Best%20Composed.wrk) is archived byte-for-byte; SHA-256: `225a36f82ab9ed73230b55f49b883fc236593c7550a056d92568ea5ab8b9c37c`. An artifact-specific parser recovers all 487 note records across 31 segments, exactly matching the historical MIDI export. The [clip-level investigation](../analysis/WRK.md) finds 355 pitches (354 also with exact relative timing) in 19 segments using the same p=29,k=4 affine family. The date metadata remains tentative; no authenticated creation timestamp or complete reconstruction of the algorithmic workflow is claimed.
